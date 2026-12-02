@@ -69,7 +69,7 @@ DEFAULTS = {
     "ai_guidance_scale": 5.0,           # how strongly the model follows the input views
     "ai_model": "tencent/Hunyuan3D-2mv",
     "ai_model_subfolder": "hunyuan3d-dit-v2-mv",
-    "ai_python": "%USERPROFILE%\\.venvs\\bodyface\\Scripts\\python.exe",  # env with torch
+    "ai_python": "~/.venvs/bodyface/bin/python",  # env with torch
     "base_cut_fraction": 0.015,         # flat base cut, as a fraction of the model height
     "max_triangles": 400000,            # STL simplification (watertight-preserving)
     # geometric method
@@ -1198,7 +1198,7 @@ def ensure_ai_environment(cfg: dict) -> int | None:
     import importlib.util
     if importlib.util.find_spec("torch") and importlib.util.find_spec("hy3dgen"):
         return None
-    ai_python = Path(os.path.expandvars(str(cfg["ai_python"])))
+    ai_python = Path(os.path.expanduser(os.path.expandvars(str(cfg["ai_python"]))))
     if ai_python.exists() and Path(sys.executable).resolve() != ai_python.resolve():
         import subprocess
         log(f"PyTorch/Hunyuan3D not found in this environment ({sys.executable}).")

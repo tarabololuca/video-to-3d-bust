@@ -30,7 +30,7 @@ For a video `media/<name>.mp4`, everything is written to `results/<name>/`:
 
 ## Requirements
 
-- Windows 10/11 (Linux should also work; the paths in the examples are for Windows)
+- Ubuntu 22.04 / 24.04 x86_64 (for Windows, use the `main` branch)
 - Python 3.11
 - For the AI method: an NVIDIA GPU with **at least 8 GB of VRAM** and a recent driver. Generation
   peaks at about 6 GB. A CPU fallback exists but is very slow.
@@ -41,22 +41,36 @@ For a video `media/<name>.mp4`, everything is written to `results/<name>/`:
 Create the virtual environment **outside** synced folders (OneDrive, Dropbox…): PyTorch and the
 model weights take several GB.
 
-```powershell
-py -3.11 -m venv $env:USERPROFILE\.venvs\bodyface
-$py = "$env:USERPROFILE\.venvs\bodyface\Scripts\python.exe"
+First the system packages. Ubuntu 24.04 ships Python 3.12, so Python 3.11 comes from the
+deadsnakes PPA (on 22.04 it is in the standard repositories and the PPA can be skipped).
+`libgl1` and `libglib2.0-0` are needed by OpenCV and MediaPipe on minimal/server installs.
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa   # Ubuntu 24.04 only
+sudo apt update
+sudo apt install python3.11 python3.11-venv git libgl1 libglib2.0-0
+```
+
+For the AI method, check that the NVIDIA driver is installed and supports CUDA 12.4 or later
+(`nvidia-smi` shows the version top right). The CUDA toolkit itself is not needed: the PyTorch
+wheels bring their own CUDA runtime.
+
+```bash
+python3.11 -m venv ~/.venvs/bodyface
+py=~/.venvs/bodyface/bin/python
 
 # 1. PyTorch with CUDA (must come first, from the CUDA index)
-& $py -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+$py -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
 
 # 2. Everything else
-& $py -m pip install -r requirements.txt
+$py -m pip install -r requirements.txt
 
 # 3. Hunyuan3D-2, shape generation only (its optional web UI / texture dependencies are not needed)
-& $py -m pip install --no-deps git+https://github.com/Tencent/Hunyuan3D-2.git
+$py -m pip install --no-deps git+https://github.com/Tencent/Hunyuan3D-2.git
 ```
 
 On the first run the Hunyuan3D-2mv weights (several GB) are downloaded to
-`%USERPROFILE%\.cache\huggingface`.
+`~/.cache/huggingface`.
 
 If you installed the environment somewhere else, set `ai_python` in `config.json`. When the
 script is started from an environment without PyTorch, it relaunches itself with that interpreter.
@@ -64,13 +78,13 @@ script is started from an environment without PyTorch, it relaunches itself with
 ## Usage
 
 1. Put the video in `media/`, for example `media/anna.mp4`.
-2. Set `"path": "media\\anna.mp4"` and the desired `"height"` in `config.json`.
+2. Set `"path": "media/anna.mp4"` and the desired `"height"` in `config.json`.
 3. Run:
 
-```powershell
-& "$env:USERPROFILE\.venvs\bodyface\Scripts\python.exe" generate_bust.py
+```bash
+~/.venvs/bodyface/bin/python generate_bust.py
 # or with another config file
-& "$env:USERPROFILE\.venvs\bodyface\Scripts\python.exe" generate_bust.py --config other.json
+~/.venvs/bodyface/bin/python generate_bust.py --config other.json
 ```
 
 On an 8 GB laptop GPU a run takes about 4–5 minutes, mostly the AI generation, which shows a
@@ -121,7 +135,7 @@ any missing option falls back to the default shown here.
 | `ai_guidance_scale` | `5.0` | How strongly the model follows the input views |
 | `ai_model` | `"tencent/Hunyuan3D-2mv"` | Hugging Face model |
 | `ai_model_subfolder` | `"hunyuan3d-dit-v2-mv"` | Model variant (`hunyuan3d-dit-v2-mv-turbo` is faster, with fewer steps) |
-| `ai_python` | `"%USERPROFILE%\\.venvs\\bodyface\\Scripts\\python.exe"` | Python interpreter of the environment with PyTorch |
+| `ai_python` | `"~/.venvs/bodyface/bin/python"` | Python interpreter of the environment with PyTorch (`~` and `$VARS` are expanded) |
 | `base_cut_fraction` | `0.015` | Height of the flat base cut, as a fraction of the model height |
 | `max_triangles` | `400000` | STL is simplified to this many triangles while staying watertight |
 

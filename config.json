@@ -1,5 +1,5 @@
 {
-  "path": "media\\zeno.mp4",
+  "path": "media/zeno.mp4",
   "output_dir": "results",
   "height": 150,
   "method": "ai",
@@ -16,7 +16,7 @@
   "ai_guidance_scale": 5.0,
   "ai_model": "tencent/Hunyuan3D-2mv",
   "ai_model_subfolder": "hunyuan3d-dit-v2-mv",
-  "ai_python": "%USERPROFILE%\\.venvs\\bodyface\\Scripts\\python.exe",
+  "ai_python": "~/.venvs/bodyface/bin/python",
   "base_cut_fraction": 0.015,
   "max_triangles": 400000,
 
