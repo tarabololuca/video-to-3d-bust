@@ -1,0 +1,30 @@
+{
+  "path": "media\\zeno.mp4",
+  "output_dir": "results",
+  "height": 150,
+  "method": "ai",
+  "save_frames": true,
+
+  "num_frames": 60,
+  "chest_factor": 1.1,
+  "segmentation_threshold": 0.5,
+  "ipd_mm": 63.0,
+
+  "ai_steps": 30,
+  "ai_resolution": 384,
+  "ai_seed": 1234,
+  "ai_guidance_scale": 5.0,
+  "ai_model": "tencent/Hunyuan3D-2mv",
+  "ai_model_subfolder": "hunyuan3d-dit-v2-mv",
+  "ai_python": "%USERPROFILE%\\.venvs\\bodyface\\Scripts\\python.exe",
+  "base_cut_fraction": 0.015,
+  "max_triangles": 400000,
+
+  "voxel_px": 2.0,
+  "tolerance": 0.05,
+  "refinement_iterations": 3,
+  "mask_dilation_px": 3,
+
+  "panorama_views": 8,
+  "panorama_height": 700
+}

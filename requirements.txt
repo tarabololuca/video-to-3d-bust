@@ -1,0 +1,30 @@
+# Python 3.11. See README.md for the full installation steps.
+# PyTorch must be installed first, from the CUDA index:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+# Hunyuan3D-2 (shape generation only) is installed without its optional dependencies:
+#   pip install --no-deps git+https://github.com/Tencent/Hunyuan3D-2.git
+
+# reconstruction, segmentation, mesh processing
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+scipy==1.17.1
+scikit-image==0.26.0
+trimesh==5.2.2
+shapely
+mapbox_earcut
+rtree
+fast-simplification
+pymeshlab
+
+# AI generation (Hunyuan3D-2mv); torch/torchvision come from the CUDA index (see above)
+torch==2.5.1
+torchvision==0.20.1
+diffusers==0.31.0
+transformers==4.48.3
+accelerate==1.1.1
+huggingface_hub==0.26.5
+einops
+omegaconf
+safetensors
+tqdm
