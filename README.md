@@ -51,22 +51,26 @@ For a video `media/<name>.mp4`, everything is written to `results/<name>/`:
 
 ## Installation
 
-Create the virtual environment **outside** synced folders (OneDrive, Dropbox…): PyTorch and the
+Create the virtual environment in your home directory, not in a synced folder: PyTorch and the
 model weights take several GB.
 
-First the system packages. Ubuntu 24.04 ships Python 3.12, so Python 3.11 comes from the
-deadsnakes PPA (on 22.04 it is in the standard repositories and the PPA can be skipped).
-`libgl1` and `libglib2.0-0` are needed by OpenCV and MediaPipe on minimal/server installs.
+First the system packages. Ubuntu does not ship a current Python 3.11 (24.04 has 3.12, 22.04 has
+3.10), so it comes from the deadsnakes PPA. `libgl1` and `libglib2.0-0` are needed by OpenCV and
+MediaPipe and are missing on minimal/server installs (on 24.04 apt installs `libglib2.0-0t64`,
+which is the same library). `libportaudio2` is a precaution: MediaPipe depends on `sounddevice`,
+which needs it.
 
 ```bash
-sudo add-apt-repository ppa:deadsnakes/ppa   # Ubuntu 24.04 only
 sudo apt update
-sudo apt install python3.11 python3.11-venv git libgl1 libglib2.0-0
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11 python3.11-venv git libgl1 libglib2.0-0 libportaudio2
 ```
 
-For the AI method, check that the NVIDIA driver is installed and supports CUDA 12.4 or later
-(`nvidia-smi` shows the version top right). The CUDA toolkit itself is not needed: the PyTorch
-wheels bring their own CUDA runtime.
+For the AI method, the proprietary NVIDIA driver must be installed (`sudo ubuntu-drivers install`,
+then reboot). Check it with `nvidia-smi`: the "CUDA Version" shown top right must be 12.4 or
+later. The CUDA toolkit itself is not needed: the PyTorch wheels bring their own CUDA runtime.
 
 ```bash
 python3.11 -m venv ~/.venvs/bodyface
