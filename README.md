@@ -15,6 +15,19 @@ faithful but there is far less detail (no hair strands, glasses or clothing fold
 > **non-commercial use only** and **not licensed in the EU, the UK and South Korea**. See
 > [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Branches
+
+| Branch | Platform |
+|---|---|
+| [`main`](https://github.com/tarabololuca/video-to-3d-bust/tree/main) | Windows 10/11 (PowerShell) |
+| [`ubuntu`](https://github.com/tarabololuca/video-to-3d-bust/tree/ubuntu) | Ubuntu 22.04 / 24.04 (bash) — **this branch** |
+
+The code is the same; only the default paths in `config.json` and the installation steps differ.
+
+```bash
+git clone -b ubuntu https://github.com/tarabololuca/video-to-3d-bust.git
+```
+
 ## Output
 
 For a video `media/<name>.mp4`, everything is written to `results/<name>/`:
@@ -30,7 +43,7 @@ For a video `media/<name>.mp4`, everything is written to `results/<name>/`:
 
 ## Requirements
 
-- Ubuntu 22.04 / 24.04 x86_64 (for Windows, use the `main` branch)
+- Ubuntu 22.04 / 24.04 x86_64 (for Windows, use the [`main`](https://github.com/tarabololuca/video-to-3d-bust/tree/main) branch)
 - Python 3.11
 - For the AI method: an NVIDIA GPU with **at least 8 GB of VRAM** and a recent driver. Generation
   peaks at about 6 GB. A CPU fallback exists but is very slow.
